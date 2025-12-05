@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Rifa Benéfica</title>
+    <meta name="description" content="Panel de administración para gestionar la rifa benéfica">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Navigation -->
+    <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🎯 Rifa Benéfica - Admin</h2>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Inicio</a>
+                <span class="user-info" id="user-info">Cargando...</span>
+                <button class="nav-link logout-btn" id="logout-btn">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 Iniciar Sesión</h2>
+                <p>Ingresa tus credenciales para acceder al panel de administración</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-container" id="admin-content" style="display: none;">
+        
+        <!-- Dashboard Stats -->
+        <section class="admin-section">
+            <h2 class="section-title">📊 Estadísticas Generales</h2>
+            <div class="stats-grid">
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon">🎫</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="admin-boletos-vendidos">0</div>
+                        <div class="stat-label">Boletos Vendidos</div>
+                    </div>
+                </div>
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="admin-total-recaudado">$0</div>
+                        <div class="stat-label">Total Recaudado</div>
+                    </div>
+                </div>
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="admin-total-compradores">0</div>
+                        <div class="stat-label">Compradores</div>
+                    </div>
+                </div>
+                <div class="stat-card admin-stat">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="admin-progreso">0%</div>
+                        <div class="stat-label">Progreso</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Tabs -->
+        <section class="admin-section">
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="venta">🎫 Vender Boleto</button>
+                    <button class="tab-btn" data-tab="compradores">👥 Compradores</button>
+                    <button class="tab-btn" data-tab="boletos">📋 Boletos</button>
+                    <button class="tab-btn" data-tab="sorteo" id="admin-only-tab">🏆 Sorteo</button>
+                </div>
+
+                <!-- Venta Tab -->
+                <div class="tab-content active" data-tab="venta">
+                    <div class="tab-header">
+                        <h3>🎫 Vender Nuevo Boleto</h3>
+                        <p>Registra un nuevo comprador y asigna su número de boleto</p>
+                    </div>
+                    
+                    <form id="venta-form" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="comprador-nombre">Nombre del Comprador *</label>
+                                <input type="text" id="comprador-nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comprador-telefono">Teléfono *</label>
+                                <input type="tel" id="comprador-telefono" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="comprador-correo">Correo (Opcional)</label>
+                                <input type="email" id="comprador-correo">
+                            </div>
+                            <div class="form-group">
+                                <label for="comprador-alias">Alias (Opcional)</label>
+                                <input type="text" id="comprador-alias" placeholder="Para mostrar en caso de ganar">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="boleto-numero">Número del Boleto (0001-9999) *</label>
+                                <div class="number-input-container">
+                                    <input type="number" id="boleto-numero" min="1" max="9999" required>
+                                    <button type="button" class="btn btn-secondary" id="verificar-numero">Verificar</button>
+                                </div>
+                                <div class="numero-status" id="numero-status"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="boleto-notas">Notas (Opcional)</label>
+                                <input type="text" id="boleto-notas" placeholder="Información adicional">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">🎫 Registrar Boleto</button>
+                    </form>
+                </div>
+
+                <!-- Compradores Tab -->
+                <div class="tab-content" data-tab="compradores">
+                    <div class="tab-header">
+                        <h3>👥 Lista de Compradores</h3>
+                        <button class="btn btn-secondary" id="refresh-compradores">Actualizar</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Alias</th>
+                                    <th>Boletos</th>
+                                    <th>Fecha Registro</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compradores-table-body">
+                                <tr><td colspan="6" class="loading-row">Cargando compradores...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Boletos Tab -->
+                <div class="tab-content" data-tab="boletos">
+                    <div class="tab-header">
+                        <h3>📋 Lista de Boletos Vendidos</h3>
+                        <button class="btn btn-secondary" id="refresh-boletos">Actualizar</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Comprador</th>
+                                    <th>Teléfono</th>
+                                    <th>Precio</th>
+                                    <th>Vendedor</th>
+                                    <th>Fecha Venta</th>
+                                </tr>
+                            </thead>
+                            <tbody id="boletos-table-body">
+                                <tr><td colspan="6" class="loading-row">Cargando boletos...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sorteo Tab (Solo Admin) -->
+                <div class="tab-content" data-tab="sorteo">
+                    <div class="tab-header">
+                        <h3>🏆 Gestión del Sorteo</h3>
+                        <p class="admin-warning">⚠️ Esta sección es solo para administradores</p>
+                    </div>
+                    
+                    <div class="sorteo-section">
+                        <div class="sorteo-card">
+                            <h4>📅 Información del Sorteo</h4>
+                            <div class="sorteo-info">
+                                <div class="info-row">
+                                    <span>Estado:</span>
+                                    <span id="sorteo-estado" class="badge">Activo</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Fecha:</span>
+                                    <span id="sorteo-fecha">Noviembre 2025</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Número Ganador:</span>
+                                    <span id="sorteo-ganador">No definido</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sorteo-actions">
+                            <div class="form-group">
+                                <label for="numero-ganador-input">Establecer Número Ganador:</label>
+                                <div class="winner-input-container">
+                                    <input type="number" id="numero-ganador-input" min="1" max="9999" placeholder="0001">
+                                    <button type="button" class="btn btn-success" id="establecer-ganador">🏆 Establecer Ganador</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Cargando...</div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Boletos</title>
+    <meta name="description" content="Consulta tus boletos de la rifa benéfica usando tu ID de comprador">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Rifa Con Causa "Caminar Sin Dolor"</h2>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/admin" class="nav-link admin-link">Administrar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="consulta-container">
+        <div class="consulta-header">
+            <h1>🔍 Consultar Mis Boletos</h1>
+            <p>Ingresa tu número telefónico para ver todos los boletos que has adquirido</p>
+        </div>
+
+        <!-- Search Form -->
+        <section class="search-section">
+            <div class="search-card">
+     <form id="consulta-form" class="consulta-form">
+         <div class="form-group">
+             <label for="comprador-telefono">Número Telefónico:</label>
+             <div class="id-input-container">
+                 <input type="tel" id="comprador-telefono" name="telefono" required 
+                        placeholder="Ej: 5551234567" maxlength="10" pattern="[0-9]{10}">
+                 <button type="submit" class="btn btn-primary">
+                     🔍 Consultar
+                 </button>
+             </div>
+             <div class="form-help">
+                 💡 Ingresa tu número telefónico a 10 dígitos
+             </div>
+         </div>
+     </form>
+ </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section" style="display: none;">
+            <!-- Comprador Info -->
+            <div class="comprador-card">
+                <div class="card-header">
+                    <h3>👤 Información del Comprador</h3>
+                </div>
+                <div class="comprador-info">
+                    <div class="info-row">
+                        <span class="info-label">Nombre:</span>
+                        <span class="info-value" id="comprador-nombre">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Teléfono:</span>
+                        <span class="info-value" id="comprador-telefono">--</span>
+                    </div>
+                    <div class="info-row" id="alias-row" style="display: none;">
+                        <span class="info-label">Alias:</span>
+                        <span class="info-value" id="comprador-alias">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon">🎫</div>
+                    <div class="summary-info">
+                        <div class="summary-number" id="total-boletos">0</div>
+                        <div class="summary-label">Boletos Comprados</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">💰</div>
+                    <div class="summary-info">
+                        <div class="summary-number" id="total-pagado">$0</div>
+                        <div class="summary-label">Total Pagado</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boletos List -->
+            <div class="boletos-card">
+                <div class="card-header">
+                    <h3>🎫 Mis Boletos</h3>
+                    <button class="btn btn-secondary btn-small" id="refresh-consulta">
+                        🔄 Actualizar
+                    </button>
+                </div>
+                <div class="boletos-grid" id="boletos-grid">
+                    <!-- Los boletos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Winner Check -->
+            <div class="winner-check" id="winner-check">
+                <div class="winner-card">
+                    <h3>🏆 Estado del Sorteo</h3>
+                    <div id="winner-status" class="winner-status">
+                        <div class="status-pending">
+                            <div class="status-icon">⏳</div>
+                            <div class="status-text">
+                                <h4>Sorteo Pendiente</h4>
+                                <p>El sorteo aún no se ha realizado. Mantente atento para conocer los resultados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- No Results -->
+        <section class="no-results" id="no-results" style="display: none;">
+            <div class="no-results-card">
+                <div class="no-results-icon">❌</div>
+                <h3>Comprador No Encontrado</h3>
+                <p>No se encontró ningún comprador con el número telefónico proporcionado.</p>
+                <p>Verifica que el número sea correcto y vuelve a intentarlo.</p>
+                <button class="btn btn-secondary" id="try-again">
+                    🔄 Intentar de Nuevo
+                </button>
+            </div>
+        </section>
+
+        <!-- Instructions -->
+        <section class="instructions-section">
+            <div class="instructions-card">
+                <h3>ℹ️ ¿Cómo usar este sistema?</h3>
+                <div class="instructions-grid">
+                    <div class="instruction-item">
+                        <div class="instruction-number">1</div>
+                        <div class="instruction-content">
+                            <h4>Busca solo con tu número telefónico</h4>
+                            <p>Al comprar un boleto, se registra tu número telefónico.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-number">2</div>
+                        <div class="instruction-content">
+                            <h4>Ingresa tu número telefónico</h4>
+                            <p>Usa el formulario de arriba para ingresar tu número telefónico.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-number">3</div>
+                        <div class="instruction-content">
+                            <h4>Ve tus Boletos</h4>
+                            <p>Consulta todos los números que has comprado y el estado del sorteo.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-number">4</div>
+                        <div class="instruction-content">
+                            <h4>Conoce el Resultado</h4>
+                            <p>Cuando se realice el sorteo, podrás ver si alguno de tus números ganó.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back to Home -->
+        <section class="back-section">
+            <a href="/" class="btn btn-outline btn-large">
+                🏠 Volver al Inicio
+            </a>
+            <a href="/reglas" class="btn btn-outline btn-large">Reglas</a>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Consultando boletos...</div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

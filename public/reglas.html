@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reglas del Sorteo - Rifa Con Causa "Caminar Sin Dolor"</title>
+    <meta name="description" content="Conoce todas las reglas, metodología y proceso de selección del ganador de nuestra rifa benéfica">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation - Reutilizando navbar existente -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Rifa Con Causa "Caminar Sin Dolor"</h2>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/consulta" class="nav-link">Consultar</a>
+                <a href="/admin" class="nav-link admin-link">Administrar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content - Usando consulta-container como base -->
+    <div class="consulta-container">
+        <div class="consulta-header">
+            <h1>📋 Reglas del Sorteo</h1>
+            <p>Conoce toda la información sobre cómo se llevará a cabo el sorteo y las reglas que lo rigen</p>
+        </div>
+
+        <!-- Metodología Principal - Usando search-card como base -->
+        <section class="search-section">
+            <div class="search-card">
+                <div class="card-header">
+                    <h2>🎲 Metodología de Selección del Ganador</h2>
+                </div>
+                <!-- Usando comprador-info como base para el contenido -->
+                <div class="comprador-info">
+                    <div class="info-row">
+                        <span class="info-label">Método:</span>
+                        <span class="info-value"><strong>Gran Sorteo Navideño de la Lotería Nacional</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Número Ganador:</span>
+                        <span class="info-value"><strong>Últimos 4 dígitos del primer premio</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fecha del Sorteo:</span>
+                        <span class="info-value"><strong>24 de Diciembre de 2025</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Si no existe el número:</span>
+                        <span class="info-value"><strong>Aproximación ascendente</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proceso Paso a Paso - Usando instructions-section como base -->
+        <section class="instructions-section">
+            <div class="instructions-card">
+                <h3>⚙️ Proceso de Determinación del Ganador</h3>
+                <!-- Reutilizando instructions-grid -->
+                <div class="instructions-grid">
+                    <div class="instruction-item">
+                        <div class="instruction-number">1</div>
+                        <div class="instruction-content">
+                            <h4>Obtención del Número</h4>
+                            <p>Se tomarán los <strong>últimos 4 dígitos</strong> del número ganador del primer premio del Sorteo Navideño de la Lotería Nacional para la Asistencia Pública.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-number">2</div>
+                        <div class="instruction-content">
+                            <h4>Verificación de Existencia</h4>
+                            <p>Se verificará si existe un boleto vendido con ese número exacto en nuestro sistema de rifas.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-number">3</div>
+                        <div class="instruction-content">
+                            <h4>Aproximación (si es necesario)</h4>
+                            <p>Si el número no existe, se aplicará <strong>aproximación ascendente</strong> hasta encontrar el primer número vendido disponible.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="instruction-number">4</div>
+                        <div class="instruction-content">
+                            <h4>Anuncio del Ganador</h4>
+                            <p>Se publicará el resultado oficial y se contactará al ganador para la entrega del premio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplo Práctico - Usando results-section como base -->
+        <section class="results-section">
+            <div class="comprador-card">
+                <div class="card-header">
+                    <h3>💡 Ejemplo Práctico</h3>
+                </div>
+                <div class="comprador-info">
+                    <div class="info-row">
+                        <span class="info-label">Supongamos que el primer premio es:</span>
+                        <span class="info-value"><strong>12345678</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Los últimos 4 dígitos son:</span>
+                        <span class="info-value"><strong>5678</strong></span>
+                    </div>
+                </div>
+                
+                <!-- Usando summary-grid para mostrar escenarios -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon">✅</div>
+                        <div class="summary-info">
+                            <div class="summary-number">Escenario A</div>
+                            <div class="summary-label">Si existe el boleto 5678, ¡ese es el ganador!</div>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🔄</div>
+                        <div class="summary-info">
+                            <div class="summary-number">Escenario B</div>
+                            <div class="summary-label">Si no existe 5678, buscamos 5679, luego 5680, etc.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reglas Generales - Usando boletos-card como base -->
+        <section class="results-section">
+            <div class="boletos-card">
+                <div class="card-header">
+                    <h3>📜 Reglas Generales</h3>
+                </div>
+                <!-- Usando lista personalizada -->
+                <div style="padding: 1rem;">
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                        <strong>🎫 Boletos:</strong> Numerados del 0001 al 9999. Precio: $500 MXN cada uno.
+                    </div>
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                        <strong>🗓️ Fecha Límite:</strong> La venta de boletos cerrará el 21 de diciembre.
+                    </div>
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                        <strong>🏆 Premio:</strong> Se anunciará públicamente antes del sorteo. El premio será entregado al ganador.
+                    </div>
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                        <strong>📞 Comprobante:</strong> Cada comprador recibe un ID único y puede consultar sus boletos con su número telefónico.
+                    </div>
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                        <strong>⏰ Resultados:</strong> Se publicarán el mismo 25 de diciembre después de conocerse el resultado oficial.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Términos y Condiciones - Usando no-results como base para destacar -->
+        <section class="no-results" style="display: block;">
+            <div class="no-results-card" style="background: #fff3cd; border: 2px solid #ffeaa7;">
+                <div class="no-results-icon">⚖️</div>
+                <h3>Términos y Condiciones Importantes</h3>
+                <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                    <p><strong>• Transparencia:</strong> El sorteo se basa en la Lotería Nacional, organismo oficial regulado por el gobierno mexicano.</p>
+                    <p><strong>• Verificación:</strong> Los resultados pueden ser verificados en el sitio web oficial de la Lotería Nacional.</p>
+                    <p><strong>• Contacto:</strong> El ganador será contactado en un plazo máximo de 48 horas después del sorteo.</p>
+                    <p><strong>• Entrega:</strong> El premio se entregará previo cumplimiento de los requisitos legales vigentes.</p>
+                    <p><strong>• Causa benéfica:</strong> Esta rifa tiene fines benéficos y está organizada con transparencia total.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Navegación - Usando back-section -->
+        <section class="back-section">
+            <div class="nav-buttons" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/" class="btn btn-primary btn-large">🏠 Ir al Inicio</a>
+                <a href="/consulta" class="btn btn-secondary btn-large">🔍 Consultar Boletos</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notifications - Reutilizando el sistema existente -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript - Usando el main.js existente para funcionalidad básica -->
+    <script src="/js/main.js"></script>
+</body>
+</html>

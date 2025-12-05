@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifa Con Causa "Caminar Sin Dolor"</title>
+    <meta name="description" content="Participa en nuestra rifa benéfica para apoyar una operación médica. Boletos de $500 pesos.">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Rifa Con Causa "Caminar Sin Dolor"</h2>
+            </div>
+            <div class="nav-links">
+                <a href="/consulta" class="nav-link admin-link">Consultar Mis Boletos</a>
+                <a href="/admin" class="nav-link admin-link">Administrar</a>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Apoyanos en una buena causa
+                    <span class="hero-subtitle">Participa en nuestra rifa benéfica</span>
+                </h1>
+                <div class="hero-description">
+                    <p id="sorteo-descripcion">Rifa con causa! Agradecemos todo el apoyo, esta rifa inicia con la meta de caminar sin dolor.</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="boletos-vendidos">0</div>
+                        <div class="stat-label">Boletos Vendidos</div>
+                    </div>
+                    <div class="stat-divider">de</div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="meta-boletos">200</div>
+                        <div class="stat-label">Meta</div>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-percentage" id="progress-percentage">0%</div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <h3>Información del Sorteo</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="info-item">
+                            <span class="info-label">Precio por boleto:</span>
+                            <span class="info-value">$500 MXN</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total de boletos:</span>
+                            <span class="info-value">200 boletos</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Números disponibles:</span>
+                            <span class="info-value"> Elige tu numero entre el 0001 - 9999</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fecha del sorteo:</span>
+                            <span class="info-value" id="fecha-sorteo">25 de Diciembre del 2025</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Criterio ganador:</span>
+                            <span class="info-value">Últimos 4 dígitos de la Lotería Nacional en el gran Sorteo Navideño 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Winner Announcement (Hidden by default) -->
+    <section class="winner-section" id="winner-section" style="display: none;">
+        <div class="winner-container">
+            <div class="winner-card">
+                <div class="winner-header">
+                    <h2>🎉 ¡Tenemos Ganador!</h2>
+                </div>
+                <div class="winner-content">
+                    <div class="winning-number">
+                        <span class="number-label">Número Ganador:</span>
+                        <span class="number-value" id="numero-ganador">0000</span>
+                    </div>
+                    <div class="winner-name">
+                        <span class="winner-label">Ganador:</span>
+                        <span class="winner-value" id="nombre-ganador">Por anunciar</span>
+                    </div>
+                    <div class="winner-date">
+                        <span class="date-label">Fecha del sorteo:</span>
+                        <span class="date-value" id="fecha-ganador">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Producto en Rifa -->
+<section class="product-card">
+  <div class="container">
+    <h2 class="section-title">Premio del Sorteo</h2>
+    <div class="steps-grid">
+    <div class="step-card">
+      <!-- Imagen del producto -->
+      <div class="card-image">
+        <img src="/images/3.webp" alt="Producto en rifa">
+      </div>
+      <!-- Contenido -->
+      <div class="card-content">
+        <h3 class="product-title">Pantalla TCL Smart TV Pantalla 65" 65QM6K</h3>
+        <p class="product-description">
+        Imagen Deslumbrante
+        Diseño Ultra Slim sin Bordes
+        Sonido Atmosferico Envolvente
+        Experiencia Gaming Avanzada
+        Compatible con Alexa, AirPlay, Apple HomeKit y Google Home
+
+        </p>
+        <ul class="product-details">
+          <li><strong>Valor estimado:</strong> $15,000 MXN</li>
+          <li><strong>Sorteo:</strong> 24 de diciembre 2025</li>
+          <li><strong>Boletos disponibles totales:</strong> 200</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">¿Cómo Participar?</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Contacta con tu Vendedor de confianza</h3>
+                        <p>Busca a un vendedor autorizado para adquirir tu boleto y elegir tu número de 4 dígitos.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Elige tu Número</h3>
+                        <p>Selecciona tu combinación favorita de 4 dígitos (0001-9999). Cada número es único y puedes comprar mas de uno.</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                       
+                        <h3>Espera el Sorteo</h3>
+                        <p>El ganador será determinado por los últimos 4 dígitos del sorteo de la Lotería Nacional. en el Gran Sorteo Navideño 2025</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                         <h3>Consulta la pagina</h3>
+                        <p>Consulta en cualquier momento tu registro solo con tu Numero Telefonico. El Ganador se Anunciara en la paginacon disponibilidad en todo momento hasta finales de Diciembre.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+        <div class="container">
+            <div class="actions-grid">
+                <div class="action-card">
+                    <div class="action-icon">🔍</div>
+                    <div class="action-content">
+                        <h3>Consulta tus Boletos</h3>
+                        <p>Verifica los números que has comprado usando tu Numero Telefonico.</p>
+                        <a href="/consulta" class="action-button">Consultar Ahora</a>
+                    </div>
+                </div>
+                <div class="action-card">
+                    
+                    <div class="action-content">
+                        <h3>Progreso del Sorteo</h3>
+                        <p>Observa en tiempo real cuántos boletos se han vendido de la meta total.</p>
+                        <button class="action-button" id="refresh-stats">Actualizar Estadísticas</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Rifa Benéfica</h4>
+                    <p>Gracias por tu apoyo en esta noble causa. Cada boleto cuenta.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Útiles</h4>
+                    <ul class="footer-links">
+                        <li><a href="/consulta">Consultar Boletos</a></li>
+                        <li><a href="https://www.lotnal.gob.mx" target="_blank">Lotería Nacional</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul class="footer-links">
+                        <a href="/reglas" class="nav-link">Reglas</a>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Rifa Con Causa "Caminar Sin Dolor. Sistema desarrollado con fines benéficos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Cargando...</div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
